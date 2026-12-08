@@ -1,6 +1,8 @@
 using System;
+using System.Drawing;
 using MeuTodo.Data;
 using MeuTodo.Models;
+using MeuTodo.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -41,5 +43,33 @@ public class TodoController : ControllerBase
         return todo == null 
         ? NotFound() 
         : Ok(todo);
+    }
+
+    [HttpPost("todos")]
+    public async Task<IActionResult> PostAsync(
+        [FromBody] 
+        CreateTodoViewModel model)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest();
+
+        var todo = new Todo
+        {
+            CreatedAt= DateTime.Now,
+            Done = false,
+            Title = model.Title
+        };
+
+        try
+        {
+            await _context.Todos.AddAsync(todo);
+            await _context.SaveChangesAsync();
+
+            return Created($"v1/todos/{todo.Id}", todo);
+        }
+        catch (Exception)
+        {
+            return BadRequest();
+        }
     }
 }
