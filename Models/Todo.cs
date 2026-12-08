@@ -15,4 +15,7 @@ public class Todo
     public string? Title { get; set; }
     [Column("Done")]
     public bool Done { get; set; }
+
+    [Column("CreatedAt")]
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
 }
