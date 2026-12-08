@@ -20,7 +20,7 @@ public class TodoController : ControllerBase
     }
 
     [HttpGet("todos")]
-    public async Task<IActionResult> Get()
+    public async Task<IActionResult> GetAsync()
     {
         var todos = await _context
             .Todos
@@ -28,5 +28,18 @@ public class TodoController : ControllerBase
             .ToListAsync();
 
         return Ok(todos);
+    }
+
+    [HttpGet("todos/{id}")]
+    public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
+    {
+        var todo = await _context
+            .Todos
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id);
+
+        return todo == null 
+        ? NotFound() 
+        : Ok(todo);
     }
 }
