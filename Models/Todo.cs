@@ -1,10 +1,18 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MeuTodo.Models;
 
+[Table("Tarefas")]
 public class Todo
 {
-    private int id {get; set;}
-    private string? title {get; set;}
-    private bool Done{get; set;}
+
+    [Key]
+    [Column("Id")]
+    public int Id { get; set; }
+    [Column("Title")]
+    public string? Title { get; set; }
+    [Column("Done")]
+    public bool Done { get; set; }
 }
