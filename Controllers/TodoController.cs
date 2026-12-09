@@ -22,6 +22,7 @@ public class TodoController : ControllerBase
     }
 
     [HttpGet("todos")]
+    [ProducesResponseType(typeof(List<Todo>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAsync()
     {
         var todos = await _context
@@ -33,6 +34,9 @@ public class TodoController : ControllerBase
     }
 
     [HttpGet("todos/{id}")]
+    [ProducesResponseType(typeof(Todo), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
     {
         var todo = await _context
@@ -46,6 +50,8 @@ public class TodoController : ControllerBase
     }
 
     [HttpPost("todos")]
+    [ProducesResponseType(typeof(Todo), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> PostAsync(
         [FromBody] 
         CreateTodoViewModel model)
@@ -74,6 +80,9 @@ public class TodoController : ControllerBase
     }
 
     [HttpPut("todos/{id}")]
+    [ProducesResponseType(typeof(Todo), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> PutAsync(
         [FromBody] 
         CreateTodoViewModel model,
@@ -106,6 +115,8 @@ public class TodoController : ControllerBase
     }
 
     [HttpDelete("todos/{id}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteAsync(
         [FromRoute] int id)
     {
