@@ -72,4 +72,36 @@ public class TodoController : ControllerBase
             return BadRequest();
         }
     }
+
+    [HttpPut("todos/{id}")]
+    public async Task<IActionResult> PutAsync(
+        [FromBody] 
+        CreateTodoViewModel model,
+        [FromRoute] 
+        int id)
+    {
+        if(!ModelState.IsValid)
+            return BadRequest();
+
+        var todo = await _context.Todos.FirstOrDefaultAsync(
+            x => x.Id == id
+            );
+
+        if(todo == null)
+            return NotFound();      
+
+        try
+        {
+            todo.Title = model.Title;
+
+            _context.Todos.Update(todo);
+            await _context.SaveChangesAsync();
+
+            return Ok(todo);
+        }
+        catch (Exception)
+        {
+            return BadRequest();
+        }
+    }
 }
