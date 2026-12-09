@@ -104,4 +104,22 @@ public class TodoController : ControllerBase
             return BadRequest();
         }
     }
+
+    [HttpDelete("todos/{id}")]
+    public async Task<IActionResult> DeleteAsync(
+        [FromRoute] int id)
+    {
+        var todo = await _context.Todos.FirstOrDefaultAsync(
+            x => x.Id == id
+            );
+        try{
+            _context.Todos.Remove(todo);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
+        catch (Exception)
+        {
+            return BadRequest();
+        }    
+    }
 }
